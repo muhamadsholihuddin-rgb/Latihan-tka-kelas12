@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#7c3aed">
+<meta name="description" content="Latihan TKA Kelas 12: latihan per topik, tryout berwaktu, dan analisis per topik untuk siswa SMA/MA kelas 12.">
+<title>Latihan TKA Kelas 12</title>
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./icon.svg" type="image/svg+xml">
+<style>
+:root{--ungu:#7c3aed;--ungu-d:#5b21b6;--soft:#ede9fe;--latar:#f5f3ff;--ink:#1e1b2e;--muted:#5f5a75;--card:#fff;--ok:#15803d;--ok-bg:#dcfce7;--salah:#b91c1c;--salah-bg:#fee2e2;--kuning:#b45309;--kuning-bg:#fef3c7;--garis:#ddd6fe;--radius:16px}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--latar);color:var(--ink);padding:0 14px calc(28px + env(safe-area-inset-bottom));max-width:560px;margin:0 auto;line-height:1.5}
+header.appbar{position:sticky;top:0;z-index:20;background:var(--latar);padding:12px 0 8px;display:flex;align-items:center;gap:10px}
+.logo{width:42px;height:42px;border-radius:12px;background:var(--ungu);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px;flex:none}
+header.appbar h1{font-size:19px;margin:0;line-height:1.2}
+header.appbar p{margin:1px 0 0;font-size:12px;color:var(--muted)}
+.badge{margin-left:auto;flex:none;font-size:11px;font-weight:700;padding:5px 10px;border-radius:999px;background:var(--kuning-bg);color:var(--kuning);border:1px solid #fcd34d}
+.badge.penuh{background:var(--ok-bg);color:var(--ok);border-color:#86efac}
+.card{background:var(--card);border-radius:var(--radius);padding:16px;margin-top:14px;box-shadow:0 4px 14px rgba(124,58,237,.08);border:1px solid var(--garis)}
+.card h2{margin:0 0 6px;font-size:17px}.card h3{margin:0 0 6px;font-size:15px}
+.note{font-size:13px;color:var(--muted);margin:6px 0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;background:var(--ungu);color:#fff;font-weight:700;border:none;border-radius:12px;padding:12px 18px;font-size:15px;cursor:pointer;min-height:48px;text-decoration:none}
+.btn:active{transform:scale(.98)}
+.btn.ghost{background:#fff;color:var(--ungu-d);border:2px solid var(--soft)}
+.btn.lebar{width:100%}
+.btn:disabled{opacity:.55;cursor:not-allowed}
+.tumpuk{display:flex;flex-direction:column;gap:10px;margin-top:10px}
+.mapel-title{display:flex;align-items:center;gap:8px;margin:20px 0 2px;font-size:16px}
+.mapel-title .dot{width:10px;height:10px;border-radius:50%;background:var(--ungu)}
+.topik{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:var(--card);border:1px solid var(--garis);border-radius:14px;padding:13px 14px;cursor:pointer;margin-top:10px;box-shadow:0 3px 10px rgba(124,58,237,.06)}
+.topik .info{flex:1;min-width:0}.topik .nama{font-weight:700;font-size:15px}.topik .meta{font-size:12px;color:var(--muted)}
+.chip{flex:none;font-size:11px;font-weight:700;padding:4px 9px;border-radius:999px}
+.chip.gratis{background:var(--ok-bg);color:var(--ok)}.chip.kunci{background:var(--kuning-bg);color:var(--kuning)}
+.bar{height:10px;background:#ece7fb;border-radius:99px;overflow:hidden;margin-top:6px}
+.bar>i{display:block;height:100%;background:var(--ungu);border-radius:99px}
+.bar.ok>i{background:var(--ok)}.bar.warn>i{background:#d97706}.bar.low>i{background:var(--salah)}
+.opsi{display:block;width:100%;text-align:left;background:#fff;border:2px solid var(--garis);border-radius:12px;padding:12px 14px;margin-top:8px;font-size:15px;cursor:pointer}
+.opsi.pilih{border-color:var(--ungu);background:var(--soft)}
+.opsi.benar{border-color:var(--ok);background:var(--ok-bg)}
+.opsi.salah{border-color:var(--salah);background:var(--salah-bg)}
+.opsi:disabled{cursor:default}
+.pembahasan{margin-top:12px;padding:12px;border-radius:12px;background:#f8fafc;border:1px solid var(--garis);font-size:14px}
+input.kode{width:100%;padding:13px;border:2px solid var(--garis);border-radius:12px;font-size:16px;text-transform:uppercase}
+.timer{font-weight:800;font-size:16px;color:var(--ungu-d)}
+.skor-besar{font-size:40px;font-weight:800;text-align:center;color:var(--ungu-d)}
+footer{margin-top:26px;font-size:12px;color:var(--muted);text-align:center}
+.hidden{display:none!important}
+</style>
+</head>
+<body>
+<header class="appbar">
+  <div class="logo">12</div>
+  <div><h1>Latihan TKA Kelas 12</h1><p>Latihan per topik • Tryout • Analisis</p></div>
+  <span class="badge" id="badge">Demo Gratis</span>
+</header>
+<main id="app"></main>
+<footer>Toko Aplikasi Edukasi AwwanMahda • Latihan mandiri untuk persiapan TKA. Hasil latihan membantu memetakan materi yang perlu diulang.</footer>
+<script>
+"use strict";
+const DATA = [{"mapel": "Bahasa Indonesia", "topik": [{"nama": "Ide Pokok & Simpulan", "gratis": true, "soal": [{"s": "Bacalah paragraf berikut! \"Kebiasaan membaca 15 menit setiap hari terbukti meningkatkan kosakata siswa. Selain itu, membaca rutin melatih konsentrasi dan daya ingat. Oleh karena itu, sekolah-sekolah mulai mewajibkan program literasi pagi.\" Ide pokok paragraf tersebut adalah …", "o": ["Program literasi pagi di sekolah", "Manfaat membaca rutin setiap hari", "Cara meningkatkan kosakata siswa", "Konsentrasi dan daya ingat siswa", "Kebiasaan membaca 15 menit"], "k": 1, "p": "Kalimat utama paragraf adalah manfaat membaca rutin; kalimat lain menjadi penjelas dan penegasnya."}, {"s": "Bacalah kutipan berikut! \"Sampah plastik membutuhkan waktu ratusan tahun untuk terurai. Tumpukan sampah plastik di sungai menyumbat aliran air dan memicu banjir.\" Simpulan yang tepat dari kutipan tersebut adalah …", "o": ["Sampah plastik sulit terurai dan dapat memicu banjir", "Banjir selalu disebabkan sampah plastik", "Sungai harus dibersihkan setiap hari", "Plastik tidak boleh digunakan sama sekali", "Sampah plastik terurai dalam waktu singkat"], "k": 0, "p": "Dua fakta dalam kutipan digabungkan: plastik lama terurai dan tumpukannya menyumbat sungai sehingga memicu banjir."}, {"s": "Kalimat yang merupakan kalimat utama pada paragraf deduktif adalah …", "o": ["Kalimat terakhir paragraf", "Kalimat penjelas pertama", "Kalimat pertama paragraf", "Kalimat di tengah paragraf", "Kalimat kesimpulan"], "k": 2, "p": "Paragraf deduktif menempatkan kalimat utama di awal, lalu diikuti kalimat-kalimat penjelas."}, {"s": "Bacalah paragraf berikut! \"Hutan mangrove melindungi pantai dari abrasi. Akar mangrove juga menjadi tempat berkembang biak ikan dan kepiting. Karena itu, penanaman mangrove terus digalakkan di pesisir.\" Kalimat penjelas dalam paragraf tersebut ditunjukkan oleh kalimat …", "o": ["Pertama dan kedua", "Pertama dan ketiga", "Kedua dan ketiga", "Ketiga saja", "Pertama saja"], "k": 0, "p": "Kalimat pertama dan kedua menjelaskan fungsi mangrove; kalimat ketiga adalah penegasan/simpulan."}]}, {"nama": "Fakta, Opini & Argumen", "gratis": false, "soal": [{"s": "Kalimat yang mengandung fakta adalah …", "o": ["Menurut saya, belajar pagi hari lebih efektif", "Indonesia adalah negara kepulauan terbesar di dunia", "Sebaiknya siswa tidur lebih awal", "Rasanya soal tahun ini lebih sulit", "Pasti tim itu akan menang"], "k": 1, "p": "Fakta adalah pernyataan yang dapat dibuktikan kebenarannya; Indonesia memang negara kepulauan terbesar."}, {"s": "Kalimat yang mengandung opini adalah …", "o": ["Air mendidih pada suhu 100°C di tekanan 1 atm", "Jakarta adalah ibu kota Indonesia", "Film itu menurutku sangat membosankan", "Gunung Merapi terletak di Jawa Tengah", "Satu jam terdiri atas 60 menit"], "k": 2, "p": "Opini bersifat subjektif; kata \"menurutku\" menandai pendapat pribadi."}, {"s": "Argumen yang paling kuat untuk mendukung pendapat \"olahraga teratur menyehatkan\" adalah …", "o": ["Banyak orang suka berolahraga", "Penelitian menunjukkan olahraga teratur menurunkan risiko penyakit jantung", "Olahraga membuat badan terasa segar", "Atlet biasanya berolahraga setiap hari", "Olahraga adalah kegiatan yang menyenangkan"], "k": 1, "p": "Argumen kuat didukung bukti/data hasil penelitian, bukan sekadar kesan atau kebiasaan."}, {"s": "Pernyataan berikut yang merupakan fakta adalah …", "o": ["Sungai Citarum adalah sungai terpanjang di Jawa Barat", "Sungai itu paling indah di Indonesia", "Sebaiknya sungai dijaga kebersihannya", "Mungkin sungai itu akan meluap", "Sungai yang bersih pasti disukai warga"], "k": 0, "p": "Panjang sungai dapat diukur dan dibuktikan; pilihan lain mengandung penilaian atau dugaan."}]}, {"nama": "Ejaan & Kalimat Efektif", "gratis": false, "soal": [{"s": "Penulisan kata yang tepat menurut EYD adalah …", "o": ["apotik", "ijin", "analisis", "sistim", "kwalitas"], "k": 2, "p": "Bentuk baku menurut KBBI: apotek, izin, analisis, sistem, kualitas."}, {"s": "Kalimat efektif berikut adalah …", "o": ["Bagi siswa yang terlambat akan diberikan sanksi", "Para siswa-siswa berkumpul di lapangan", "Ia pergi ke pasar untuk membeli sayur", "Meskipun hujan, tetapi ia tetap berangkat", "Buku itu saya sudah baca kemarin"], "k": 2, "p": "Kalimat efektif hemat kata, tidak rancu, dan strukturnya jelas; pilihan lain boros atau rancu."}, {"s": "Penulisan huruf kapital yang tepat terdapat pada kalimat …", "o": ["Ia lahir di bulan januari", "Kami berlibur ke Bali pada hari Senin", "Dia membaca koran Kompas setiap pagi", "Presiden republik indonesia membuka acara itu", "Bahasa indonesia adalah bahasa persatuan"], "k": 1, "p": "Nama geografi (Bali) dan nama hari (Senin) ditulis dengan huruf kapital."}, {"s": "Kata baku dari \"jadual\" adalah …", "o": ["jadwal", "jadual", "jedwal", "jadwale", "jadwall"], "k": 0, "p": "Bentuk baku menurut KBBI adalah \"jadwal\"."}]}]}, {"mapel": "Matematika", "topik": [{"nama": "Fungsi & Aljabar", "gratis": true, "soal": [{"s": "Jika f(x) = 2x + 3 dan g(x) = x², maka (g ∘ f)(1) = …", "o": ["25", "16", "9", "36", "49"], "k": 0, "p": "f(1) = 2(1)+3 = 5; g(5) = 5² = 25."}, {"s": "Nilai x yang memenuhi 2x − 5 = 11 adalah …", "o": ["3", "6", "8", "5", "16"], "k": 2, "p": "2x = 11 + 5 = 16, sehingga x = 8."}, {"s": "Hasil dari (x + 4)(x − 4) adalah …", "o": ["x² − 16", "x² + 16", "x² − 8x + 16", "x² + 8x − 16", "2x² − 16"], "k": 0, "p": "(a+b)(a−b) = a² − b², jadi x² − 16."}, {"s": "Jika a = 3 dan b = −2, nilai a² − 2ab adalah …", "o": ["21", "−3", "9", "3", "−21"], "k": 0, "p": "a² = 9; −2ab = −2(3)(−2) = +12; 9 + 12 = 21."}]}, {"nama": "Geometri & Trigonometri", "gratis": false, "soal": [{"s": "Sebuah segitiga siku-siku memiliki sisi tegak 6 cm dan 8 cm. Panjang sisi miringnya adalah …", "o": ["10 cm", "12 cm", "14 cm", "9 cm", "11 cm"], "k": 0, "p": "Menurut Pythagoras: √(6²+8²) = √(36+64) = √100 = 10 cm."}, {"s": "Nilai sin 30° adalah …", "o": ["1/2", "√3/2", "1", "0", "√2/2"], "k": 0, "p": "sin 30° = 1/2 (sudut istimewa)."}, {"s": "Luas lingkaran dengan jari-jari 7 cm (π = 22/7) adalah …", "o": ["154 cm²", "44 cm²", "22 cm²", "308 cm²", "77 cm²"], "k": 0, "p": "L = πr² = (22/7)(49) = 154 cm²."}, {"s": "Besar sudut pelurus dari sudut 65° adalah …", "o": ["115°", "25°", "35°", "125°", "95°"], "k": 0, "p": "Sudut berpelurus berjumlah 180°, jadi 180° − 65° = 115°."}]}, {"nama": "Statistika & Peluang", "gratis": false, "soal": [{"s": "Rata-rata dari data 4, 6, 8, 10, 12 adalah …", "o": ["8", "7", "9", "6", "10"], "k": 0, "p": "Jumlah = 40; banyak data = 5; rata-rata = 40/5 = 8."}, {"s": "Median dari data 3, 5, 7, 9, 11 adalah …", "o": ["7", "5", "9", "6", "8"], "k": 0, "p": "Data sudah urut; nilai tengah (ke-3) adalah 7."}, {"s": "Sebuah dadu dilempar sekali. Peluang muncul mata dadu genap adalah …", "o": ["1/2", "1/3", "1/6", "2/3", "5/6"], "k": 0, "p": "Mata genap: 2, 4, 6 → 3 dari 6 kemungkinan = 1/2."}, {"s": "Dari 5 orang akan dipilih 2 orang sebagai ketua dan wakil. Banyak cara pemilihan adalah …", "o": ["20", "10", "25", "15", "5"], "k": 0, "p": "Permutasi: 5 × 4 = 20 cara (urutan jabatan diperhatikan)."}]}]}, {"mapel": "Bahasa Inggris", "topik": [{"nama": "Reading Comprehension", "gratis": true, "soal": [{"s": "Read the text: \"Rina wakes up at five every morning. She helps her mother prepare breakfast before going to school by bicycle.\" What does Rina do before school?", "o": ["She rides a bicycle to the market", "She helps her mother prepare breakfast", "She wakes up her mother", "She prepares lunch at school", "She goes to school at five"], "k": 1, "p": "The text says she helps her mother prepare breakfast before going to school."}, {"s": "Read the text: \"The library is open from 8 a.m. to 4 p.m. Students may borrow up to three books for one week.\" How many books can a student borrow at most?", "o": ["One", "Two", "Three", "Four", "Five"], "k": 2, "p": "\"Up to three books\" means the maximum is three."}, {"s": "Read the text: \"Plastic bags take hundreds of years to decompose. Many people now bring their own bags when shopping.\" The main idea of the text is …", "o": ["Shopping is fun", "Plastic bags are cheap", "People should reduce plastic bag use", "Bags are useful for shopping", "Decomposition takes a long time"], "k": 2, "p": "The text highlights the problem of plastic bags and people's response to reduce their use."}, {"s": "\"She is diligent\" means she is …", "o": ["lazy", "hardworking", "quiet", "clever", "careless"], "k": 1, "p": "\"Diligent\" means hardworking and careful in doing work."}]}, {"nama": "Grammar", "gratis": false, "soal": [{"s": "She ___ to school every day.", "o": ["go", "goes", "going", "gone", "went"], "k": 1, "p": "Simple present with third person singular (she) takes verb + s/es: goes."}, {"s": "They ___ playing football when it rained yesterday.", "o": ["are", "is", "were", "was", "be"], "k": 2, "p": "Past continuous with plural subject \"they\" uses \"were\"."}, {"s": "I have lived here ___ 2020.", "o": ["for", "since", "from", "at", "by"], "k": 1, "p": "\"Since\" is used with a specific point in time (2020)."}, {"s": "The book ___ by my father last week.", "o": ["bought", "is buy", "was bought", "buys", "buying"], "k": 2, "p": "Passive voice in past tense: was + past participle (bought)."}]}, {"nama": "Vocabulary in Context", "gratis": false, "soal": [{"s": "The opposite of \"ancient\" is …", "o": ["old", "modern", "antique", "historic", "aged"], "k": 1, "p": "\"Ancient\" means very old; its opposite is \"modern\"."}, {"s": "\"Please be quiet\" means …", "o": ["Please speak louder", "Please do not make noise", "Please sit down", "Please hurry up", "Please go away"], "k": 1, "p": "\"Be quiet\" means do not make noise."}, {"s": "A person who writes books is called an …", "o": ["actor", "author", "editor", "reader", "teacher"], "k": 1, "p": "An author is a person who writes books."}, {"s": "\"The test was difficult\" — the synonym of \"difficult\" is …", "o": ["easy", "hard", "simple", "light", "clear"], "k": 1, "p": "\"Difficult\" is synonymous with \"hard\" (not easy)."}]}]}, {"mapel": "Fisika", "topik": [{"nama": "Mekanika", "gratis": true, "soal": [{"s": "Sebuah benda bermassa 2 kg dipercepat 3 m/s². Gaya yang bekerja pada benda adalah …", "o": ["6 N", "5 N", "1,5 N", "9 N", "3 N"], "k": 0, "p": "F = m × a = 2 × 3 = 6 N (Hukum II Newton)."}, {"s": "Satuan kecepatan dalam SI adalah …", "o": ["m/s", "km/jam", "m/s²", "newton", "joule"], "k": 0, "p": "Kecepatan = jarak/waktu; satuan SI-nya meter per sekon (m/s)."}, {"s": "Benda bergerak dengan kecepatan tetap 10 m/s selama 5 sekon. Jarak yang ditempuh adalah …", "o": ["50 m", "15 m", "2 m", "100 m", "25 m"], "k": 0, "p": "s = v × t = 10 × 5 = 50 m."}, {"s": "Energi kinetik benda bermassa 2 kg yang bergerak 3 m/s adalah …", "o": ["9 J", "6 J", "18 J", "3 J", "12 J"], "k": 0, "p": "Ek = ½mv² = ½ × 2 × 9 = 9 J."}]}, {"nama": "Listrik & Magnet", "gratis": false, "soal": [{"s": "Arus listrik yang mengalir pada hambatan 4 Ω dengan tegangan 12 V adalah …", "o": ["3 A", "48 A", "0,33 A", "16 A", "8 A"], "k": 0, "p": "I = V/R = 12/4 = 3 A (Hukum Ohm)."}, {"s": "Satuan hambatan listrik adalah …", "o": ["ohm", "volt", "ampere", "watt", "coulomb"], "k": 0, "p": "Hambatan listrik diukur dalam ohm (Ω)."}, {"s": "Daya listrik alat yang memakai tegangan 220 V dan arus 0,5 A adalah …", "o": ["110 W", "440 W", "220 W", "55 W", "0,5 W"], "k": 0, "p": "P = V × I = 220 × 0,5 = 110 W."}, {"s": "Alat untuk mengukur arus listrik adalah …", "o": ["amperemeter", "voltmeter", "ohmmeter", "termometer", "barometer"], "k": 0, "p": "Arus listrik diukur dengan amperemeter yang dipasang seri."}]}, {"nama": "Gelombang & Optik", "gratis": false, "soal": [{"s": "Gelombang dengan frekuensi 5 Hz dan panjang gelombang 2 m memiliki cepat rambat …", "o": ["10 m/s", "2,5 m/s", "7 m/s", "0,4 m/s", "25 m/s"], "k": 0, "p": "v = λ × f = 2 × 5 = 10 m/s."}, {"s": "Cermin yang digunakan pada kaca spion kendaraan adalah …", "o": ["cermin cembung", "cermin cekung", "cermin datar", "lensa cekung", "prisma"], "k": 0, "p": "Cermin cembung memberi bayangan tegak, diperkecil, dengan medan pandang luas."}, {"s": "Satuan frekuensi adalah …", "o": ["hertz", "meter", "sekon", "desibel", "newton"], "k": 0, "p": "Frekuensi diukur dalam hertz (Hz), yaitu getaran per sekon."}, {"s": "Pembiasan cahaya terjadi karena …", "o": ["cahaya merambat melalui medium yang berbeda kerapatannya", "cahaya dipantulkan cermin", "cahaya diserap benda hitam", "cahaya merambat lurus", "cahaya memiliki warna"], "k": 0, "p": "Pembiasan adalah pembelokan arah rambat cahaya saat melewati medium berbeda kerapatan."}]}]}, {"mapel": "Ekonomi", "topik": [{"nama": "Pasar & Harga", "gratis": true, "soal": [{"s": "Hukum permintaan menyatakan bahwa …", "o": ["harga naik, permintaan naik", "harga naik, permintaan turun (ceteris paribus)", "harga turun, permintaan turun", "permintaan tidak dipengaruhi harga", "harga selalu tetap"], "k": 1, "p": "Hukum permintaan: harga naik → jumlah diminta turun, dengan asumsi faktor lain tetap."}, {"s": "Harga keseimbangan terbentuk ketika …", "o": ["permintaan lebih besar dari penawaran", "penawaran lebih besar dari permintaan", "jumlah permintaan sama dengan jumlah penawaran", "pemerintah menetapkan harga", "pasar ditutup"], "k": 2, "p": "Keseimbangan pasar terjadi saat kurva permintaan berpotongan dengan kurva penawaran."}, {"s": "Contoh pasar persaingan sempurna adalah …", "o": ["pasar beras dengan banyak penjual dan pembeli", "perusahaan listrik negara", "satu-satunya penjual air di desa", "toko tunggal di pulau terpencil", "perusahaan dengan hak paten"], "k": 0, "p": "Pasar persaingan sempurna memiliki banyak penjual dan pembeli serta barang homogen, seperti pasar beras."}, {"s": "Jika harga suatu barang naik, jumlah yang ditawarkan produsen cenderung …", "o": ["naik", "turun", "tetap", "hilang", "tidak berubah"], "k": 0, "p": "Hukum penawaran: harga naik → jumlah ditawarkan naik (ceteris paribus)."}]}, {"nama": "Uang & Bank", "gratis": false, "soal": [{"s": "Lembaga yang bertugas mengatur dan mengawasi perbankan di Indonesia adalah …", "o": ["OJK", "Kementerian Keuangan", "Bank Indonesia saja", "DPR", "BPK"], "k": 0, "p": "Otoritas Jasa Keuangan (OJK) mengatur dan mengawasi sektor jasa keuangan termasuk perbankan."}, {"s": "Fungsi uang sebagai alat tukar berarti uang digunakan untuk …", "o": ["menabung di bank", "membeli barang dan jasa", "mengukur kekayaan", "membayar utang di masa depan", "menyimpan nilai"], "k": 1, "p": "Sebagai alat tukar, uang mempermudah pertukaran barang dan jasa tanpa barter."}, {"s": "Bank Indonesia bertugas …", "o": ["memberi kredit ke masyarakat umum", "menjaga kestabilan nilai rupiah", "mengawasi pasar modal", "memungut pajak", "mencetak kartu kredit"], "k": 1, "p": "Bank Indonesia adalah bank sentral yang menjaga kestabilan nilai rupiah dan sistem pembayaran."}, {"s": "Tabungan di bank termasuk uang …", "o": ["kartal", "giral", "logam", "kertas", "elektronik saja"], "k": 1, "p": "Uang giral adalah simpanan di bank yang dapat ditarik dengan cek/bilyet giro, termasuk tabungan."}]}, {"nama": "APBN & Kebijakan", "gratis": false, "soal": [{"s": "APBN adalah singkatan dari …", "o": ["Anggaran Pendapatan dan Belanja Negara", "Anggaran Pembangunan dan Belanja Nasional", "Alokasi Pendapatan dan Biaya Negara", "Anggaran Penerimaan dan Belanja Negara", "Anggaran Pendapatan dan Biaya Nasional"], "k": 0, "p": "APBN = Anggaran Pendapatan dan Belanja Negara, disahkan setiap tahun melalui undang-undang."}, {"s": "Sumber penerimaan negara terbesar berasal dari …", "o": ["pajak", "hibah", "pinjaman luar negeri", "penjualan aset", "retribusi"], "k": 0, "p": "Pajak merupakan sumber penerimaan negara terbesar dalam APBN."}, {"s": "Kebijakan fiskal dilakukan melalui …", "o": ["pengaturan suku bunga", "pengaturan pajak dan belanja negara", "pencetakan uang", "pengawasan bank", "operasi pasar terbuka"], "k": 1, "p": "Kebijakan fiskal adalah kebijakan pemerintah melalui pajak dan pengeluaran negara."}, {"s": "Jika pengeluaran negara lebih besar daripada penerimaan, APBN mengalami …", "o": ["surplus", "defisit", "seimbang", "stagnasi", "inflasi"], "k": 1, "p": "Defisit anggaran terjadi bila belanja negara melebihi penerimaannya."}]}]}];
+const KODE_HASH = ["970441230b56c176c38247b6ba830dc62c08c161c9d7c5177ceb7d6a6be531b6", "3562a46e2278bf6c10421e9cfa39edffef8c6d7b213fc41a4f43678b30b75457", "a5fc3bbe77a406798f42ee933b853366009ef4ff944da75fb2b821b7b3ba806f", "4385d95115cb86847b3b75f4f9ea7a7be3a1f198e87e01493e8ddc94f1034d19", "e040d5993ea1ac0cfd0fa268048a277ee0b13c99b81cdc1e9f4408a3428b0844", "1835758b6ad5641613715353be9104f123cfbc63c33ae5003a35364370b4757d", "e03ea05a715aa95156c3694113eab9b760b9e1119db3208fd2a2f79791b0789c", "deb2be0b4047707d357b0a621ddd9ccb9f6c2ec3b2c458c213573f687995cd10", "3b0a36f3502cf63c24deff704ef42c6a30cccfcff4e19cf0d588a0f976936007", "e2a34f4825ba0d0d91d60305b0a123310835ed35e66d9e7e8baa1d55d01d5ec2", "c3d04ff62be1b952b80a10dbfc1951cfeebce15f32c64babc239179eb4c8cbfa", "abbdf25d867b7e863eafb5b2dc81d47b0aaef9114adce6d2267b0da6e2d1a859", "84fe7247398ee74db109bacb530e8cfebc44afa6cec84c3098310f9ba70db191", "5089762480751c02872198793e2f1f65652e0eda85dcc0ce024dc84347ee0846", "3cf8c1a5dd1ff78fca18493eb5aaddd239f262d2670a0c6ff9d33d4d31b94f46", "414c8e7c1e1eede8702e3a7ce2c389e879df0a2b3d02101e496691283e41b3e5", "650a08b9d6eebeb41bd8a1bfe18c9ade6f69c1ed2da9ce74b35bdcf624b7bb8b", "3a27dafbe6ca81959e40dc05704a9f3434c88ab22eff956825433c302ec58279", "26de949a673753cb9f0f19d977ae7bedeca8f884f23305b2510071bc44f6b6c4", "49a6ee51449b6c392a29892268c7b959a60094132b9c24cb8a8af6d919dcb627"];
+const HARGA = "Rp29.000";
+const LINK_BELI = "https://linktr.ee/awwanmahda";
+let terbuka = localStorage.getItem("tka12_terbuka") === "1";
+let progres = {};
+try { progres = JSON.parse(localStorage.getItem("tka12_progres") || "{}"); } catch(e){ progres = {}; }
+const app = document.getElementById("app");
+
+async function sha256hex(str){
+  if (window.crypto && crypto.subtle){
+    const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(str));
+    return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2,"0")).join("");
+  }
+  return sha256js(str);
+}
+function sha256js(ascii){
+  function rr(v,a){return (v>>>a)|(v<<(32-a));}
+  const K=[0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2];
+  let H=[0x6a09e667,0xbb67ae85,0x3c6ef372,0xa54ff53a,0x510e527f,0x9b05688c,0x1f83d9ab,0x5be0cd19];
+  const bytes=[]; const utf8=unescape(encodeURIComponent(ascii));
+  for(let i=0;i<utf8.length;i++) bytes.push(utf8.charCodeAt(i));
+  const bitLen=bytes.length*8; bytes.push(0x80);
+  while((bytes.length%64)!==56) bytes.push(0);
+  for(let i=7;i>=0;i--) bytes.push(Math.floor(bitLen/Math.pow(2,i*8))%256);
+  for(let b=0;b<bytes.length;b+=64){
+    const w=new Array(64);
+    for(let t=0;t<16;t++) w[t]=(bytes[b+t*4]<<24)|(bytes[b+t*4+1]<<16)|(bytes[b+t*4+2]<<8)|bytes[b+t*4+3];
+    for(let t=16;t<64;t++){const s0=rr(w[t-15],7)^rr(w[t-15],18)^(w[t-15]>>>3);const s1=rr(w[t-2],17)^rr(w[t-2],19)^(w[t-2]>>>10);w[t]=(w[t-16]+s0+w[t-7]+s1)|0;}
+    let [a,bb,c,d,e,f,g,h]=H;
+    for(let t=0;t<64;t++){const S1=rr(e,6)^rr(e,11)^rr(e,25);const ch=(e&f)^(~e&g);const t1=(h+S1+ch+K[t]+w[t])|0;const S0=rr(a,2)^rr(a,13)^rr(a,22);const mj=(a&bb)^(a&c)^(bb&c);const t2=(S0+mj)|0;h=g;g=f;f=e;e=(d+t1)|0;d=c;c=bb;bb=a;a=(t1+t2)|0;}
+    H=[(H[0]+a)|0,(H[1]+bb)|0,(H[2]+c)|0,(H[3]+d)|0,(H[4]+e)|0,(H[5]+f)|0,(H[6]+g)|0,(H[7]+h)|0];
+  }
+  return H.map(x=>(x>>>0).toString(16).padStart(8,"0")).join("");
+}
+
+function simpan(){ localStorage.setItem("tka12_progres", JSON.stringify(progres)); }
+function kunciTopik(mi, ti){ return DATA[mi].mapel + "|" + DATA[mi].topik[ti].nama; }
+function esc(s){ return s.replace(/&/g,"&amp;").replace(/</g,"&lt;"); }
+
+function tampilBeranda(){
+  document.getElementById("badge").textContent = terbuka ? "Akses Penuh" : "Demo Gratis";
+  document.getElementById("badge").className = "badge" + (terbuka ? " penuh" : "");
+  let h = `<div class="card"><h2>Siap latihan TKA?</h2>
+    <p class="note">Latihan per topik untuk 5 mata pelajaran, lengkap dengan pembahasan dan analisis skor per topik. Topik pertama tiap mata pelajaran gratis.</p>
+    <div class="tumpuk">
+      <button class="btn lebar" onclick="mulaiTryout(false)">Tryout Mini Gratis (10 soal)</button>
+      <button class="btn ghost lebar" onclick="mulaiTryout(true)">Tryout Utuh Berwaktu (30 soal) ${terbuka?"":"🔒"}</button>
+      <button class="btn ghost lebar" onclick="tampilAnalisis()">📊 Analisis per Topik</button>
+    </div></div>`;
+  DATA.forEach((m, mi) => {
+    h += `<div class="mapel-title"><span class="dot"></span>${esc(m.mapel)}</div>`;
+    m.topik.forEach((t, ti) => {
+      const kunci = !t.gratis && !terbuka;
+      const p = progres[kunciTopik(mi, ti)];
+      const meta = p ? `Skor terbaik: ${p.benar}/${p.total}` : `${t.soal.length} soal`;
+      h += `<button class="topik" onclick="bukaTopik(${mi},${ti})"><span class="info"><span class="nama">${esc(t.nama)}</span><br><span class="meta">${meta}</span></span><span class="chip ${kunci?"kunci":"gratis"}">${kunci?"🔒 Terkunci":"Gratis"}</span></button>`;
+    });
+  });
+  if (!terbuka){
+    h += `<div class="card"><h3>Buka semua topik & tryout utuh</h3>
+      <p class="note">Sekali bayar ${HARGA} untuk akses penuh edisi ini. Sudah punya kode akses? Masukkan di bawah.</p>
+      <input class="kode" id="inpKode" placeholder="Kode akses" autocomplete="off">
+      <div class="tumpuk"><button class="btn lebar" onclick="cekKode()">Aktifkan Kode</button>
+      <a class="btn ghost lebar" href="${LINK_BELI}" target="_blank" rel="noopener">Beli Kode Akses — ${HARGA}</a></div>
+      <p class="note" id="pesanKode"></p></div>`;
+  }
+  app.innerHTML = h; window.scrollTo(0,0);
+}
+
+async function cekKode(){
+  const nilai = document.getElementById("inpKode").value.trim().toUpperCase();
+  if (!nilai) return;
+  const h = await sha256hex(nilai);
+  if (KODE_HASH.includes(h)){
+    terbuka = true; localStorage.setItem("tka12_terbuka","1"); tampilBeranda();
+  } else {
+    document.getElementById("pesanKode").textContent = "Kode tidak dikenali. Periksa kembali penulisannya.";
+  }
+}
+
+let sesi = null;
+function bukaTopik(mi, ti){
+  const t = DATA[mi].topik[ti];
+  if (!t.gratis && !terbuka){ tampilBeranda(); document.getElementById("inpKode")?.focus(); return; }
+  sesi = {judul: DATA[mi].mapel + " — " + t.nama, soal: t.soal, idx: 0, benar: 0, kunci: kunciTopik(mi, ti), latihan: true};
+  tampilSoal();
+}
+
+function acak(arr){ const a = arr.slice(); for(let i=a.length-1;i>0;i--){ const j = Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; }
+
+function mulaiTryout(utuh){
+  if (utuh && !terbuka){ tampilBeranda(); document.getElementById("inpKode")?.focus(); return; }
+  let semua = [];
+  DATA.forEach(m => m.topik.forEach(t => { if (utuh || t.gratis) semua = semua.concat(t.soal); }));
+  const pilih = acak(semua).slice(0, utuh ? 30 : 10);
+  sesi = {judul: utuh ? "Tryout Utuh" : "Tryout Mini Gratis", soal: pilih, idx: 0, benar: 0, latihan: false, sisa: (utuh ? 45 : 15) * 60};
+  tampilSoal();
+}
+
+let timerId = null;
+function tampilSoal(){
+  clearInterval(timerId);
+  const q = sesi.soal[sesi.idx];
+  let h = `<div class="card"><h3>${esc(sesi.judul)}</h3>
+    <p class="note">Soal ${sesi.idx+1} dari ${sesi.soal.length}${sesi.sisa!==undefined?` • <span class="timer" id="timer"></span>`:""}</p>
+    <div class="bar"><i style="width:${(sesi.idx/sesi.soal.length)*100}%"></i></div>
+    <p style="font-size:16px">${esc(q.s)}</p><div id="opsi">`;
+  q.o.forEach((o, i) => { h += `<button class="opsi" onclick="jawab(${i})">${"ABCDE"[i]}. ${esc(o)}</button>`; });
+  h += `</div><div id="pembahasan"></div>
+    <div class="tumpuk"><button class="btn ghost lebar" onclick="tampilBeranda()">Kembali ke Beranda</button></div></div>`;
+  app.innerHTML = h; window.scrollTo(0,0);
+  if (sesi.sisa !== undefined){
+    const el = document.getElementById("timer");
+    const tick = () => { const m = Math.floor(sesi.sisa/60), s = sesi.sisa%60; el.textContent = "⏱ " + m + ":" + String(s).padStart(2,"0"); if (sesi.sisa <= 0){ clearInterval(timerId); selesai(); } sesi.sisa--; };
+    tick(); timerId = setInterval(tick, 1000);
+  }
+}
+
+function jawab(i){
+  const q = sesi.soal[sesi.idx];
+  const benar = i === q.k;
+  if (benar) sesi.benar++;
+  document.querySelectorAll(".opsi").forEach((el, j) => {
+    el.disabled = true;
+    if (j === q.k) el.classList.add("benar");
+    else if (j === i) el.classList.add("salah");
+  });
+  const terakhir = sesi.idx === sesi.soal.length - 1;
+  document.getElementById("pembahasan").innerHTML =
+    `<div class="pembahasan"><b>${benar ? "✅ Benar!" : "❌ Belum tepat."}</b> Jawaban: ${"ABCDE"[q.k]}. ${esc(q.o[q.k])}<br>${esc(q.p)}</div>
+     <div class="tumpuk"><button class="btn lebar" onclick="${terakhir ? "selesai()" : "lanjut()"}">${terakhir ? "Lihat Hasil" : "Soal Berikutnya"}</button></div>`;
+}
+
+function lanjut(){ sesi.idx++; tampilSoal(); }
+
+function selesai(){
+  clearInterval(timerId);
+  const total = sesi.soal.length, benar = sesi.benar;
+  if (sesi.kunci){
+    const lama = progres[sesi.kunci];
+    if (!lama || benar > lama.benar) progres[sesi.kunci] = {benar, total};
+    simpan();
+  }
+  const persen = Math.round(benar/total*100);
+  app.innerHTML = `<div class="card"><h2 style="text-align:center">${esc(sesi.judul)} Selesai</h2>
+    <div class="skor-besar">${benar}/${total}</div>
+    <p class="note" style="text-align:center">Skor ${persen}% — ${persen>=80?"kuat di topik ini, pertahankan!":persen>=50?"cukup, ulangi pembahasan soal yang salah ya.":"tidak apa-apa, pelajari lagi pembahasannya lalu coba lagi."}</p>
+    <div class="tumpuk"><button class="btn lebar" onclick="tampilBeranda()">Kembali ke Beranda</button>
+    <button class="btn ghost lebar" onclick="tampilAnalisis()">📊 Lihat Analisis per Topik</button></div></div>`;
+  window.scrollTo(0,0);
+}
+
+function tampilAnalisis(){
+  let h = `<div class="card"><h2>📊 Analisis per Topik</h2><p class="note">Skor terbaikmu di tiap topik. Topik dengan bar merah/kuning adalah prioritas untuk diulang.</p></div>`;
+  DATA.forEach((m, mi) => {
+    h += `<div class="mapel-title"><span class="dot"></span>${esc(m.mapel)}</div>`;
+    m.topik.forEach((t, ti) => {
+      const p = progres[kunciTopik(mi, ti)];
+      const pct = p ? Math.round(p.benar/p.total*100) : 0;
+      const kelas = !p ? "" : pct >= 80 ? "ok" : pct >= 50 ? "warn" : "low";
+      h += `<div class="card" style="padding:12px 16px"><b>${esc(t.nama)}</b><div class="note">${p ? `Skor terbaik ${p.benar}/${p.total} (${pct}%)` : "Belum dikerjakan"}</div><div class="bar ${kelas}"><i style="width:${pct}%"></i></div></div>`;
+    });
+  });
+  h += `<div class="tumpuk"><button class="btn lebar" onclick="tampilBeranda()">Kembali ke Beranda</button></div>`;
+  app.innerHTML = h; window.scrollTo(0,0);
+}
+
+tampilBeranda();
+if ("serviceWorker" in navigator){ navigator.serviceWorker.register("./sw.js").catch(()=>{}); }
+</script>
+</body>
+</html>
